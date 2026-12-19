@@ -17,9 +17,12 @@ jobs:
           path: Library
           key: Library-Android
 
+      - uses: game-ci/unity-activate@v2
+        with:
+          unity-email: ${{ secrets.UNITY_EMAIL }}
+          unity-password: ${{ secrets.UNITY_PASSWORD }}
+
       - uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
           targetPlatform: Android
           unityVersion: 2022.3.16f1
